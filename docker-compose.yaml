@@ -1,0 +1,30 @@
+version: '2.1'
+services:
+  job:
+    image: map-customer-job:latest
+    container_name: 'map-customer-job'
+    restart: always
+    volumes:
+      - 'customer_job_data:/opt/logs/'
+    networks:
+      public :
+  api:
+    image: map-customer-api:latest
+    container_name: 'map-customer-api'
+    restart: always
+    environment:
+      VIRTUAL_HOST: 'test-map-api.liganma.com'
+      LETSENCRYPT_HOST: 'test-map-api.liganma.com'
+      VIRTUAL_PORT: 8080
+    volumes:
+      - 'customer_api_data:/opt/logs/'
+    networks:
+      public:
+networks:
+  public:
+    external: true
+volumes:
+  customer_api_data:
+      external: true
+  customer_job_data:
+      external: true

@@ -1,0 +1,12 @@
+spring:
+  profiles:
+    active: dev
+    group:
+      dev:
+          - dev-service
+      test:
+          - test-service
+      prod:
+          - service
+  jpa:
+    show-sql: true

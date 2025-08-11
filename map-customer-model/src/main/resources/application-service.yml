@@ -1,0 +1,38 @@
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/map-customer
+    username: postgre
+    password: postgre
+#    hikari:
+#      connection-timeout: 10000
+#      validation-timeout: 3000
+#      idle-timeout: 60000
+#      login-timeout: 5
+#      max-lifetime: 60000
+#      maximum-pool-size: 10
+#      minimum-idle: 5
+#      read-only: false
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 1
+      repositories:
+        enabled: false
+      password: root
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+  config:
+    activate:
+      on-profile: prod
+logging:
+  config: classpath:config/logback-spring.xml
+cn:
+  lishiyuan:
+    mapcustomer:
+      admin:
+        super-ak: root
+      amap:
+        access-key: root
