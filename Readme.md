@@ -21,6 +21,8 @@
 
 ## 部署
 
+**注意：** 你需要先获取高德地图的accesskey和七牛云的accessKey
+
 快速部署（依赖`docker + java`）
 
 ```shell
@@ -28,5 +30,7 @@ sh start.sh --env=test
 ```
 
 将启动支持测试环境的容器。
+
+
 
 
